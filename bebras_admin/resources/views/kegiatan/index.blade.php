@@ -35,7 +35,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Gambar</th>
-                                        <th>Tipe</th>
+                                        <th>Menu Kegiatan</th>
                                         <th>Judul</th>
                                         <th>Kota</th>
                                         <th>Urutan</th>
@@ -65,7 +65,7 @@ $(document).ready(function() {
         columns: [
             { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
             { data: 'gambar', name: 'gambar', orderable: false, searchable: false },
-            { data: 'tipe_label', name: 'tipe', searchable: true },
+            { data: 'menu_nama', name: 'menu_nama', orderable: false, searchable: false },
             { data: 'judul', name: 'judul' },
             { data: 'kota', name: 'kota' },
             { data: 'urutan', name: 'urutan' },
