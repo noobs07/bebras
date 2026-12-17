@@ -18,34 +18,41 @@ class RoleSeeder extends Seeder
         $adminRole = Role::firstOrCreate(['name' => 'admin']);
         $userRole  = Role::firstOrCreate(['name' => 'user']);
 
-        $admin = User::firstOrCreate(
-            ['email' => 'admin@example.com'],
+        if (! app()->environment(['local', 'testing'])) {
+            return;
+        }
+
+        $dummyUsers = [
             [
+                'email'    => 'admin@example.com',
                 'name'     => 'Admin',
                 'username' => 'admin',
-                'password' => Hash::make('password'),
-            ]
-        );
-        $admin->roles()->syncWithoutDetaching([$adminRole->id]);
-
-        $user = User::firstOrCreate(
-            ['email' => 'user@example.com'],
+                'role'     => $adminRole,
+            ],
             [
+                'email'    => 'user@example.com',
                 'name'     => 'User 1',
                 'username' => 'user_1',
-                'password' => Hash::make('password'),
-            ]
-        );
-        $user->roles()->syncWithoutDetaching([$userRole->id]);
-
-        $biro = User::firstOrCreate(
-            ['email' => 'biro@example.com'],
+                'role'     => $userRole,
+            ],
             [
+                'email'    => 'biro@example.com',
                 'name'     => 'Biro 1',
                 'username' => 'biro_1',
-                'password' => Hash::make('password'),
-            ]
-        );
-        $biro->roles()->syncWithoutDetaching([$biroRole->id]);
+                'role'     => $biroRole,
+            ],
+        ];
+
+        foreach ($dummyUsers as $dummy) {
+            $user = User::firstOrCreate(
+                ['email' => $dummy['email']],
+                [
+                    'name'     => $dummy['name'],
+                    'username' => $dummy['username'],
+                    'password' => Hash::make('password'),
+                ]
+            );
+            $user->roles()->syncWithoutDetaching([$dummy['role']->id]);
+        }
     }
 }

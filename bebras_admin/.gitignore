@@ -21,3 +21,6 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+/database/seeders/data/*.json
+/database/seeders/data/*.csv
+!/database/seeders/data/*.example.json

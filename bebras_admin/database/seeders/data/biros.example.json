@@ -1,0 +1,16 @@
+[
+  {
+    "kode_biro": "001",
+    "name": "Biro Contoh",
+    "username": "biro_contoh",
+    "email": "biro_contoh@example.com",
+    "password": "change-this-password",
+    "koordinator": {
+      "nama": "Nama Koordinator",
+      "email": "koordinator@example.com",
+      "username": "biro_contoh",
+      "password": "change-this-password",
+      "telepon": null
+    }
+  }
+]
